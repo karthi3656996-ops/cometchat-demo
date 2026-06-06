@@ -1,38 +1,529 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url("@cometchat/chat-uikit-react/css-variables.css");
+
+/* -------------------------------------------------------------
+   1. Core Theme & Scoping Overrides
+   ------------------------------------------------------------- */
+.cometchat-root {
+  /* Override global typography and colors in CometChat */
+  --cometchat-font-family: 'Outfit', sans-serif !important;
+  
+  /* Primary accents */
+  --cometchat-primary-color: #6366f1 !important;
+  --cometchat-primary-button-background: #6366f1 !important;
+  --cometchat-icon-color-highlight: #818cf8 !important;
+  --cometchat-text-color-highlight: #818cf8 !important;
+  --cometchat-border-color-highlight: #6366f1 !important;
+  --cometchat-message-seen-color: #34d399 !important;
+  
+  /* Dark mode backgrounds */
+  --cometchat-background-color-01: #0d091a !important; /* Outer list panels */
+  --cometchat-background-color-02: #130e25 !important; /* Inner list/composer items */
+  --cometchat-background-color-03: #18122d !important; /* Composer base */
+  --cometchat-background-color-04: #221a3d !important; /* Selected item / hover */
+  
+  /* Custom borders */
+  --cometchat-border-color-light: rgba(255, 255, 255, 0.05) !important;
+  --cometchat-border-color-default: rgba(255, 255, 255, 0.08) !important;
+  --cometchat-border-color-dark: rgba(255, 255, 255, 0.15) !important;
+  
+  /* High contrast text */
+  --cometchat-text-color-primary: #f3f4f6 !important;
+  --cometchat-text-color-secondary: #9ca3af !important;
+  --cometchat-text-color-tertiary: #6b7280 !important;
 }
 
-.App-logo {
-  height: 40vmin;
+/* -------------------------------------------------------------
+   2. Main Layout Styles
+   ------------------------------------------------------------- */
+.App {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 50%, #150e2b 0%, #07040d 100%);
+  font-family: 'Outfit', sans-serif;
+  color: #f3f4f6;
+  overflow: hidden;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  font-size: 20px;
+  font-weight: 500;
+  color: #a5b4fc;
+}
+
+/* Custom Scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.3) rgba(0, 0, 0, 0);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.25);
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* -------------------------------------------------------------
+   3. Login Page (Premium Cosmic Glassmorphism)
+   ------------------------------------------------------------- */
+.login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #090514 0%, #170d30 50%, #050309 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-screen::before {
+  content: '';
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0) 70%);
+  top: 15%;
+  left: 20%;
+  filter: blur(40px);
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.login-screen::after {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(6, 182, 212, 0) 70%);
+  bottom: 10%;
+  right: 20%;
+  filter: blur(40px);
+  pointer-events: none;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.login-container {
+  background: rgba(19, 14, 38, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 50px 45px;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.05);
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  z-index: 10;
+  animation: fadeInDown 0.8s ease-out;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
+@keyframes fadeInDown {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.login-container h1 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.login-container p {
+  margin: 0 0 35px 0;
+  color: #9ca3af;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.login-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.login-input {
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.login-input:focus {
+  border-color: #818cf8;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+}
+
+.login-btn {
+  padding: 15px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.divider::before {
+  margin-right: 15px;
+}
+
+.divider::after {
+  margin-left: 15px;
+}
+
+.login-buttons-row {
+  display: flex;
+  gap: 12px;
+}
+
+.alice-btn-quick {
+  flex: 1;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.alice-btn-quick:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-1px);
+}
+
+.bob-btn-quick {
+  flex: 1;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: #c084fc;
+}
+
+.bob-btn-quick:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: rgba(139, 92, 246, 0.4);
+  transform: translateY(-1px);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------------
+   4. Chat Interface Core Layout
+   ------------------------------------------------------------- */
+.chat-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+/* Conversations Panel (Sidebar) */
+.conversations-panel {
+  width: 320px;
+  min-width: 320px;
+  background: rgba(13, 9, 26, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.logout-btn {
+  padding: 8px 14px;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #fda4af;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  background: rgba(244, 63, 94, 0.25);
+  color: #fff;
+  border-color: rgba(244, 63, 94, 0.4);
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.2);
+}
+
+/* Modern Segmented Tab Bar */
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px;
+  border-radius: 12px;
+  margin: 16px 20px 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tab-button {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: all 0.25s ease;
+}
+
+.tab-button:hover {
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tab-button.active {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  font-weight: 600;
+  box-shadow: inset 0 0 10px rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* Quick Action (Start Chat) */
+.quick-action {
+  margin: 0 20px 16px 20px;
+}
+
+.bob-chat-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #e0e7ff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.bob-chat-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.35) 0%, rgba(139, 92, 246, 0.35) 100%);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+}
+
+/* Main Message Panel (Right side) */
+.messages-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 60% 30%, #100a22 0%, #050308 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.messages-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  flex-direction: column;
+  position: relative;
+}
+
+.no-conversation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #6b7280;
+  font-size: 16px;
+  background: transparent;
+  position: relative;
+}
+
+.no-conversation::before {
+  content: '💬';
+  font-size: 48px;
+  position: absolute;
+  opacity: 0.15;
+  transform: translateY(-50px);
+}
+
+.no-conversation p {
+  transform: translateY(10px);
+  font-weight: 400;
+}
+
+/* -------------------------------------------------------------
+   5. CometChat Component UI Polish & Merging
+   ------------------------------------------------------------- */
+.ccui-conversations-list,
+.ccui-messages-list {
+  flex: 1 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+/* Scrollbar adjustment inside UI Kit */
+.cometchat-conversations,
+.cometchat-users,
+.cometchat-message-list {
+  background: transparent !important;
+}
+
+.cometchat-message-list::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.25) !important;
+}
+
+/* Adjust lists visual spacing */
+.cometchat-list-item {
+  margin: 2px 10px !important;
+  border-radius: 12px !important;
+  transition: background 0.2s ease !important;
+  background: transparent !important;
+}
+
+.cometchat-list-item:hover {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.cometchat-list-item--active,
+.cometchat-list-item[active="true"] {
+  background: rgba(99, 102, 241, 0.12) !important;
+  border: 1px solid rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Header style refinement */
+.cometchat-message-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  background: rgba(13, 9, 26, 0.35) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Message Composer Integration */
+.cometchat-message-composer {
+  background: rgba(13, 9, 26, 0.5) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(10px) !important;
+  padding: 12px 20px !important;
+}
+
+.cometchat-message-composer__input-wrapper {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+}
+
+.cometchat-message-composer__input {
+  color: #f3f4f6 !important;
+}
+
+.cometchat-message-composer__input::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Custom Message bubble alignment & aesthetics */
+.cometchat-message-bubble {
+  border-radius: 14px !important;
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+}
+
+.cometchat-message-bubble--sent {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25) !important;
+}
+
+.cometchat-message-bubble--received {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
